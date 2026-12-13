@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HORAI 1858 蓬萊｜台灣百年風華・日系生活選物</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#F7F4EE',
+            washiDark: '#EDE7DC',
+            ink: '#1E2D3D',
+            inkLight: '#3A4D61',
+            gold: '#A38559',
+            goldLight: '#C5AA7E',
+            seal: '#B84A39',
+            stone: '#736D65',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            display: ['"Cinzel"', '"Noto Serif TC"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F4EE;
+      background-image: radial-gradient(rgba(163, 133, 89, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+      color: #1E2D3D;
+    }
+    .washi-card {
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(163, 133, 89, 0.22);
+    }
+    .seal-badge {
+      writing-mode: vertical-rl;
+      letter-spacing: 0.15em;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F4EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5AA7E;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/20 selection:text-ink">
+  <!-- 頂部免運公告列 -->
+  <div class="bg-ink text-washi text-xs py-2 px-4 text-center tracking-widest">
+    全館單筆滿 <span class="text-goldLight font-medium">NT$ 1,200</span> 享台灣本島免運費 ｜ 百年蓬萊・台灣の逸品を、世界へ。
+  </div>
+
+  <!-- 導覽列 -->
+  <header class="sticky top-0 z-30 bg-washi/95 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <!-- 品牌 Logo 與名稱 -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full overflow-hidden border border-gold/30 bg-[#F8F5EE] flex items-center justify-center shadow-sm group-hover:border-gold transition">
+          <img id="navLogoImg" src="./assets/logo.png" alt="HORAI 1858 蓬萊 Logo" class="w-full h-full object-cover" />
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display text-lg sm:text-xl font-semibold tracking-[0.2em] text-ink">HORAI</span>
+            <span class="bg-seal text-washi text-[10px] px-1.5 py-0.5 rounded-sm font-serif tracking-widest">蓬萊</span>
+          </div>
+          <p class="text-[11px] text-gold tracking-[0.25em] font-display">SINCE 1858</p>
+        </div>
+      </a>
+
+      <!-- 搜尋框 (桌面版) -->
+      <div class="hidden md:flex items-center flex-1 max-w-xs relative">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="搜尋台灣茶器、檜木線香、草本禮盒..."
+          class="w-full bg-white/80 border border-gold/30 rounded-full pl-4 pr-9 py-1.5 text-sm text-ink placeholder-stone/60 focus:outline-none focus:border-gold transition"
+        />
+        <svg class="w-4 h-4 text-gold absolute right-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+        </svg>
+      </div>
+
+      <!-- 右側功能按鈕 -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          onclick="openOrderLookup()"
+          class="text-xs sm:text-sm text-inkLight hover:text-gold px-2.5 py-1.5 rounded-full border border-transparent hover:border-gold/30 transition"
+        >
+          訂單查詢
+        </button>
+        <button
+          onclick="toggleCart(true)"
+          class="relative flex items-center gap-2 bg-ink hover:bg-inkLight text-washi px-4 py-2 rounded-full text-sm transition shadow-sm"
+        >
+          <svg class="w-4 h-4 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline tracking-wider">購物袋</span>
+          <span id="cartBadge" class="bg-seal text-washi text-xs font-medium px-1.5 py-0.2 rounded-full min-w-[20px] text-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 品牌主視覺 Hero Banner -->
+  <section class="relative overflow-hidden border-b border-gold/20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 flex flex-col items-center text-center">
+      <!-- 完整品牌主視覺 Logo -->
+      <div class="w-56 sm:w-64 md:w-72 rounded-2xl overflow-hidden shadow-md border border-gold/25 bg-[#F8F5EE] mb-6 transition hover:shadow-lg">
+        <img id="heroLogoImg" src="./assets/logo.png" alt="HORAI 1858 蓬萊 品牌主視覺" class="w-full h-auto block" />
+      </div>
+
+      <div class="max-w-xl space-y-3">
+        <p class="text-xs tracking-[0.35em] text-gold uppercase font-display">TAIWAN’S FINEST, DELIVERED TO THE WORLD</p>
+        <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-wider">
+          承襲一八五八・風土職人工藝選物
+        </h1>
+        <p class="text-sm sm:text-base text-stone leading-relaxed">
+          嚴選台灣山林茶韻、鶯歌窯燒器物、檜木薰香與大稻埕漢方草本，以日系極簡美學呈現跨越百年的生活儀式感。
+        </p>
+      </div>
+
+      <!-- 更換/測試 Logo 小工具列 -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a href="#catalog" class="bg-gold hover:bg-ink text-washi text-sm px-6 py-2.5 rounded-full tracking-widest transition shadow-sm">
+          探索全系列選物
+        </a>
+        <label class="cursor-pointer text-xs text-stone hover:text-ink border border-gold/40 bg-white/70 px-4 py-2.5 rounded-full transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>自訂預覽其他 Logo</span>
+          <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+        </label>
+        <button id="resetLogoBtn" onclick="resetLogo()" class="hidden text-xs text-seal underline hover:opacity-80 px-2 py-1">
+          還原 HORAI 1858 原圖
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 商品目錄區 -->
+  <main id="catalog" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <!-- 手機版搜尋框 -->
+    <div class="md:hidden mb-6 relative">
+      <input
+        id="mobileSearchInput"
+        type="text"
+        placeholder="搜尋商品名稱或關鍵字..."
+        class="w-full bg-white border border-gold/30 rounded-full pl-4 pr-10 py-2 text-sm text-ink focus:outline-none focus:border-gold"
+      />
+      <svg class="w-4 h-4 text-gold absolute right-4 top-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+      </svg>
+    </div>
+
+    <!-- 分類與排序控制列 -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gold/20">
+      <div id="categoryTabs" class="flex flex-wrap gap-2">
+        <button data-cat="all" class="cat-btn active px-4 py-1.5 rounded-full text-sm transition bg-ink text-washi">全部逸品</button>
+        <button data-cat="tea" class="cat-btn px-4 py-1.5 rounded-full text-sm transition bg-white/80 text-ink border border-gold/25 hover:border-gold">山林茗茶・茶器</button>
+        <button data-cat="incense" class="cat-btn px-4 py-1.5 rounded-full text-sm transition bg-white/80 text-ink border border-gold/25 hover:border-gold">檜木薰香・花磚</button>
+        <button data-cat="herbal" class="cat-btn px-4 py-1.5 rounded-full text-sm transition bg-white/80 text-ink border border-gold/25 hover:border-gold">漢方草本・隨身</button>
+        <button data-cat="gift" class="cat-btn px-4 py-1.5 rounded-full text-sm transition bg-white/80 text-ink border border-gold/25 hover:border-gold">百年紀念禮盒</button>
+      </div>
+
+      <div class="flex items-center gap-2 self-end sm:self-auto">
+        <label for="sortSelect" class="text-xs text-stone">排序：</label>
+        <select id="sortSelect" class="bg-white/90 border border-gold/30 rounded-lg px-3 py-1.5 text-sm text-ink focus:outline-none focus:border-gold">
+          <option value="featured">精選推薦</option>
+          <option value="price-asc">價格：由低至高</option>
+          <option value="price-desc">價格：由高至低</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 商品網格 -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-8"></div>
+
+    <!-- 空搜尋結果提示 -->
+    <div id="emptyState" class="hidden text-center py-16">
+      <p class="font-serif text-lg text-ink mb-2">找不到符合條件的選物</p>
+      <p class="text-sm text-stone mb-4">請嘗試其他關鍵字或瀏覽全部商品分類</p>
+      <button onclick="resetFilters()" class="text-sm text-gold underline hover:text-ink">顯示全部商品</button>
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-ink text-washi/90 border-t border-gold/30 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-3">
+          <img src="./assets/logo.png" alt="HORAI 1858" class="w-11 h-11 rounded-full bg-[#F8F5EE] object-cover border border-gold/40" />
+          <div>
+            <p class="font-display text-lg tracking-[0.2em] text-washi">HORAI 1858</p>
+            <p class="text-xs text-goldLight tracking-widest">蓬萊・台湾の逸品を、世界へ。</p>
+          </div>
+        </div>
+        <p class="text-xs text-washi/70 leading-relaxed pt-1">
+          以和紙溫潤質感與百年工藝精神，精選代表台灣風土的日常良物，將島嶼之美傳遞至世界各地。
+        </p>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <h3 class="font-serif text-sm text-goldLight tracking-wider mb-3">顧客服務與購物須知</h3>
+        <p class="text-washi/75">・單筆消費滿 NT$ 1,200 享台灣本島免運（未滿酌收 NT$ 80）</p>
+        <p class="text-washi/75">・支援信用卡線上刷卡、LINE Pay、超商取貨付款</p>
+        <p class="text-washi/75">・商品均附品牌專屬和紙包裝與百年紀念封蠟貼</p>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <h3 class="font-serif text-sm text-goldLight tracking-wider mb-3">聯絡我們</h3>
+        <p class="text-washi/75">客服信箱：service@horai1858.tw</p>
+        <p class="text-washi/75">服務時間：週一至週五 09:30 – 18:00</p>
+        <p class="text-washi/50 pt-4">© 1858–2026 HORAI 蓬萊選物. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 商品詳情 Modal -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-xs p-4">
+    <div class="bg-washi border border-gold/30 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl relative animate-fadeIn">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 text-ink hover:bg-ink hover:text-washi flex items-center justify-center transition z-10 shadow-xs">
+        ✕
+      </button>
+      <div id="modalContent" class="grid grid-cols-1 md:grid-cols-2"></div>
+    </div>
+  </div>
+
+  <!-- 側邊購物車抽屜 -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 z-40 bg-ink/50 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-washi border-l border-gold/30 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- 購物車標題 -->
+    <div class="p-5 border-b border-gold/20 flex items-center justify-between bg-white/60">
+      <div class="flex items-center gap-2">
+        <span class="font-serif text-lg font-semibold text-ink">您的購物袋</span>
+        <span id="drawerCount" class="text-xs text-stone">(0 件商品)</span>
+      </div>
+      <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full hover:bg-washiDark flex items-center justify-center text-ink">✕</button>
+    </div>
+
+    <!-- 免運進度條 -->
+    <div class="px-5 py-3 bg-washiDark/70 border-b border-gold/15">
+      <p id="freeShipText" class="text-xs text-ink mb-1.5">再消費 NT$ 1,200 即可享免運優惠</p>
+      <div class="w-full h-1.5 bg-white rounded-full overflow-hidden">
+        <div id="freeShipBar" class="h-full bg-gold transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- 購物車清單 -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+    <!-- 購物車底部結帳區 -->
+    <div id="cartFooter" class="p-5 border-t border-gold/20 bg-white/80 space-y-3">
+      <div class="flex justify-between text-xs text-stone">
+        <span>商品小計</span>
+        <span id="cartSubtotal">NT$ 0</span>
+      </div>
+      <div class="flex justify-between text-xs text-stone">
+        <span>運費</span>
+        <span id="cartShipping">NT$ 80</span>
+      </div>
+      <div class="flex justify-between text-base font-serif font-semibold text-ink pt-2 border-t border-gold/20">
+        <span>預估總金額</span>
+        <span id="cartTotal" class="text-seal">NT$ 0</span>
+      </div>
+      <button
+        id="checkoutBtn"
+        onclick="openCheckoutModal()"
+        class="w-full bg-ink hover:bg-gold text-washi py-3 rounded-full text-sm tracking-widest transition font-medium disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        前往結帳
+      </button>
+    </div>
+  </aside>
+
+  <!-- 結帳表單 Modal -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-washi border border-gold/30 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative my-8">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white text-ink hover:bg-ink hover:text-washi flex items-center justify-center transition">✕</button>
+
+      <div id="checkoutFormStep">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="bg-seal text-washi text-[10px] px-1.5 py-0.5 rounded-xs font-serif">蓬萊</span>
+          <span class="text-xs text-gold tracking-widest font-display">HORAI 1858 CHECKOUT</span>
+        </div>
+        <h2 class="font-serif text-xl font-semibold text-ink mb-5">填寫收件與付款資訊</h2>
+
+        <form onsubmit="submitOrder(event)" class="space-y-4 text-sm">
+          <div>
+            <label class="block text-xs text-stone mb-1">收件人姓名 *</label>
+            <input type="text" id="custName" required placeholder="請輸入真實姓名" class="w-full bg-white border border-gold/30 rounded-lg px-3.5 py-2 focus:outline-none focus:border-gold" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-stone mb-1">聯絡手機 *</label>
+              <input type="tel" id="custPhone" required placeholder="0912-345-678" class="w-full bg-white border border-gold/30 rounded-lg px-3.5 py-2 focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label class="block text-xs text-stone mb-1">電子信箱（寄送訂單通知）*</label>
+              <input type="email" id="custEmail" required placeholder="name@example.com" class="w-full bg-white border border-gold/30 rounded-lg px-3.5 py-2 focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-stone mb-1">收件地址 *</label>
+            <input type="text" id="custAddress" required placeholder="縣市 / 鄉鎮市區 / 街道門牌或超商門市" class="w-full bg-white border border-gold/30 rounded-lg px-3.5 py-2 focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs text-stone mb-1">付款方式</label>
+            <select id="payMethod" class="w-full bg-white border border-gold/30 rounded-lg px-3.5 py-2 focus:outline-none focus:border-gold">
+              <option value="LINE Pay 行動支付">LINE Pay 行動支付</option>
+              <option value="信用卡一次付清">信用卡線上刷卡（VISA / MasterCard / JCB）</option>
+              <option value="貨到付款">宅配貨到付款</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-stone mb-1">訂單備註（選填）</label>
+            <input type="text" id="custNote" placeholder="例如：需附贈禮提袋、管理室代收..." class="w-full bg-white border border-gold/30 rounded-lg px-3.5 py-2 focus:outline-none focus:border-gold" />
+          </div>
+
+          <div class="bg-white/80 border border-gold/20 rounded-xl p-4 space-y-1.5">
+            <div class="flex justify-between text-xs text-stone">
+              <span>訂單總金額（含運費）</span>
+              <span id="checkoutTotalDisplay" class="font-serif text-base font-bold text-seal">NT$ 0</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-ink hover:bg-gold text-washi py-3 rounded-full tracking-widest font-medium transition shadow-md">
+            確認送出訂單
+          </button>
+        </form>
+      </div>
+
+      <!-- 訂單完成畫面 -->
+      <div id="checkoutSuccessStep" class="hidden text-center py-6 space-y-4">
+        <div class="w-16 h-16 rounded-full bg-seal/10 text-seal flex items-center justify-center mx-auto text-2xl font-serif border border-seal/30">
+          ✓
+        </div>
+        <h3 class="font-serif text-2xl font-semibold text-ink">感謝您的訂購！</h3>
+        <p class="text-sm text-stone">我們已收到您的訂單，將盡快為您安排和紙禮盒包裝與出貨。</p>
+        <div class="bg-white border border-gold/30 rounded-xl p-4 text-left text-xs space-y-2">
+          <p><span class="text-stone">訂單編號：</span><strong id="generatedOrderId" class="text-ink font-mono"></strong></p>
+          <p><span class="text-stone">收件人：</span><span id="summaryCustomer" class="text-ink"></span></p>
+          <p><span class="text-stone">付款方式：</span><span id="summaryPayment" class="text-ink"></span></p>
+          <p><span class="text-stone">實付金額：</span><span id="summaryAmount" class="text-seal font-semibold"></span></p>
+        </div>
+        <button onclick="closeCheckoutModal()" class="bg-ink text-washi px-8 py-2.5 rounded-full text-sm tracking-widest hover:bg-gold transition">
+          繼續逛逛
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 訂單查詢 Modal -->
+  <div id="orderLookupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-xs p-4">
+    <div class="bg-washi border border-gold/30 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeOrderLookup()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white text-ink flex items-center justify-center">✕</button>
+      <h3 class="font-serif text-lg font-semibold text-ink mb-2">歷史訂單查詢</h3>
+      <p class="text-xs text-stone mb-4">顯示此瀏覽器近期成立的 HORAI 1858 訂單紀錄：</p>
+      <div id="orderHistoryList" class="space-y-3 max-h-72 overflow-y-auto text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Toast 提示訊息 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-washi text-xs px-5 py-3 rounded-full shadow-lg border border-gold/40 opacity-0 pointer-events-none transition-opacity duration-300">
+    已加入購物袋
+  </div>
+
+  <script>
+    // 精選台灣百年風華商品資料庫
+    const PRODUCTS = [
+      {
+        id: 'hr-01',
+        name: '阿里山雲霧高山烏龍茶禮罐',
+        enName: 'Alishan High Mountain Oolong Tea',
+        category: 'tea',
+        categoryLabel: '山林茗茶・茶器',
+        price: 980,
+        origin: '台灣嘉義・阿里山石棹',
+        tag: '百年招牌',
+        desc: '海拔 1,500 公尺手採一心二葉，清雅蘭花香伴隨甘醇山頭氣，搭配和紙封緘錫罐保存。',
+        spec: '150g / 附 HORAI 1858 燙金和紙罐',
+        accentColor: '#4A6B5D',
+        motif: 'tea'
+      },
+      {
+        id: 'hr-02',
+        name: '鶯歌職人柴燒手捏側把茶壺',
+        enName: 'Yingge Wood-Fired Kyusu Teapot',
+        category: 'tea',
+        categoryLabel: '山林茗茶・茶器',
+        price: 2480,
+        origin: '台灣新北・鶯歌陶藝工坊',
+        tag: '職人手作',
+        desc: '歷經三日夜相思木柴燒自然落灰，每把壺身皆呈現獨一無二的赤金與墨藍窯變光澤。',
+        spec: '容量 240ml / 附落款桐木收藏盒',
+        accentColor: '#8C583A',
+        motif: 'teapot'
+      },
+      {
+        id: 'hr-03',
+        name: '棲蘭檜木純露臥香組（附花磚香插）',
+        enName: 'Taiwan Hinoki Incense & Tile Holder',
+        category: 'incense',
+        categoryLabel: '檜木薰香・花磚',
+        price: 760,
+        origin: '台灣宜蘭・棲蘭山林',
+        tag: '熱銷推薦',
+        desc: '取天然台灣紅檜木屑研磨製香，無化學黏著劑，搭配復古台灣花磚黃銅香插，靜心安神。',
+        spec: '線香 40 支（約 35 分鐘/支）+ 花磚香插乙座',
+        accentColor: '#A38559',
+        motif: 'incense'
+      },
+      {
+        id: 'hr-04',
+        name: '百年台灣花磚天然擴香石禮組',
+        enName: 'Heritage Majolica Tile Diffuser Set',
+        category: 'incense',
+        categoryLabel: '檜木薰香・花磚',
+        price: 680,
+        origin: '台灣嘉義・花磚工藝設計',
+        tag: '文化復刻',
+        desc: '復刻台灣老宅吉祥海棠花磚浮雕，滴入 3～5 滴草本精油即可於書桌、車內持久散發清香。',
+        spec: '花磚擴香石 1 入 + 10ml 肖楠複方精油',
+        accentColor: '#2E4A62',
+        motif: 'tile'
+      },
+      {
+        id: 'hr-05',
+        name: '大稻埕漢方草本舒緩滾珠凝露',
+        enName: 'Dadaocheng Herbal Relief Roll-On',
+        category: 'herbal',
+        categoryLabel: '漢方草本・隨身',
+        price: 420,
+        origin: '台灣台北・大稻埕百年漢藥行',
+        tag: '隨身必備',
+        desc: '融合薄荷腦、台灣樟木、白花草本與薰衣草精華，通勤提神、肩頸放鬆的隨身涼感良伴。',
+        spec: '15ml 琥珀玻璃滾珠瓶 / 附帆布束口袋',
+        accentColor: '#3B6E5C',
+        motif: 'herbal'
+      },
+      {
+        id: 'hr-06',
+        name: 'HORAI 1858 百年航海紀念帆布托特包',
+        enName: 'HORAI 1858 Heritage Canvas Tote',
+        category: 'gift',
+        categoryLabel: '百年紀念禮盒',
+        price: 850,
+        origin: '台灣台南・老帆布行縫製',
+        tag: '限量紀念',
+        desc: '採用 16 安厚磅純棉原色帆布，印有 HORAI 1858 蓬萊山水帆船徽章與印泥紅落款，堅固耐用。',
+        spec: '38 × 32 × 12 cm / 內附雙層收納暗袋',
+        accentColor: '#1E2D3D',
+        motif: 'bag'
+      }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('horai_cart') || '[]');
+    let currentCategory = 'all';
+    let currentSearch = '';
+    let currentSort = 'featured';
+
+    // 渲染商品插畫 SVG（日系和紙極簡風格）
+    function getProductArtwork(product) {
+      const icons = {
+        tea: `<svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto">
+          <circle cx="60" cy="60" r="46" fill="#EDE7DC" stroke="#A38559" stroke-width="1"/>
+          <rect x="42" y="34" width="36" height="52" rx="4" fill="#1E2D3D" stroke="#A38559" stroke-width="1.5"/>
+          <rect x="42" y="46" width="36" height="24" fill="#F7F4EE"/>
+          <text x="60" y="61" text-anchor="middle" font-size="9" fill="#1E2D3D" font-family="serif" font-weight="bold">阿里山</text>
+          <rect x="70" y="63" width="6" height="10" rx="1" fill="#B84A39"/>
+        </svg>`,
+        teapot: `<svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto">
+          <circle cx="60" cy="60" r="46" fill="#EDE7DC" stroke="#A38559" stroke-width="1"/>
+          <path d="M36 65 C36 48, 84 48, 84 65 C84 82, 36 82, 36 65 Z" fill="#8C583A" stroke="#1E2D3D" stroke-width="1.5"/>
+          <path d="M36 60 L22 52 L24 58 L36 66" fill="#8C583A" stroke="#1E2D3D" stroke-width="1.5"/>
+          <path d="M84 62 L98 62" stroke="#1E2D3D" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="60" cy="50" rx="14" ry="4" fill="#A38559" stroke="#1E2D3D" stroke-width="1.2"/>
+          <circle cx="60" cy="44" r="3" fill="#1E2D3D"/>
+        </svg>`,
+        incense: `<svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto">
+          <circle cx="60" cy="60" r="46" fill="#EDE7DC" stroke="#A38559" stroke-width="1"/>
+          <rect x="30" y="76" width="60" height="10" rx="2" fill="#2E4A62" stroke="#A38559" stroke-width="1.2"/>
+          <circle cx="44" cy="73" r="4" fill="#A38559"/>
+          <line x1="44" y1="73" x2="86" y2="42" stroke="#8C583A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M87 38 Q92 30 86 24 Q82 18 89 14" fill="none" stroke="#A38559" stroke-width="1.2" stroke-dasharray="2 2"/>
+        </svg>`,
+        tile: `<svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto">
+          <circle cx="60" cy="60" r="46" fill="#EDE7DC" stroke="#A38559" stroke-width="1"/>
+          <rect x="36" y="36" width="48" height="48" rx="4" fill="#FAF8F5" stroke="#2E4A62" stroke-width="2"/>
+          <circle cx="60" cy="60" r="14" fill="none" stroke="#B84A39" stroke-width="1.5"/>
+          <path d="M60 40 L65 55 L80 60 L65 65 L60 80 L55 65 L40 60 L55 55 Z" fill="#2E4A62" opacity="0.85"/>
+          <circle cx="60" cy="60" r="4" fill="#A38559"/>
+        </svg>`,
+        herbal: `<svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto">
+          <circle cx="60" cy="60" r="46" fill="#EDE7DC" stroke="#A38559" stroke-width="1"/>
+          <rect x="49" y="42" width="22" height="46" rx="4" fill="#8C583A" stroke="#1E2D3D" stroke-width="1.4"/>
+          <rect x="51" y="28" width="18" height="14" rx="2" fill="#A38559" stroke="#1E2D3D" stroke-width="1.4"/>
+          <rect x="49" y="54" width="22" height="22" fill="#F7F4EE"/>
+          <text x="60" y="68" text-anchor="middle" font-size="8" fill="#1E2D3D" font-family="serif">草本</text>
+        </svg>`,
+        bag: `<svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto">
+          <circle cx="60" cy="60" r="46" fill="#EDE7DC" stroke="#A38559" stroke-width="1"/>
+          <path d="M48 44 C48 28, 72 28, 72 44" fill="none" stroke="#1E2D3D" stroke-width="2.2"/>
+          <rect x="36" y="44" width="48" height="44" rx="3" fill="#FAF8F5" stroke="#1E2D3D" stroke-width="1.6"/>
+          <circle cx="60" cy="64" r="10" fill="none" stroke="#A38559" stroke-width="1.2"/>
+          <text x="60" y="81" text-anchor="middle" font-size="7" fill="#1E2D3D" font-family="serif" letter-spacing="1">HORAI</text>
+        </svg>`
+      };
+      return icons[product.motif] || icons.tea;
+    }
+
+    // 渲染商品列表
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      let filtered = PRODUCTS.filter(p => {
+        const matchCat = currentCategory === 'all' || p.category === currentCategory;
+        const q = currentSearch.trim().toLowerCase();
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.enName.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.origin.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (currentSort === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (currentSort === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => `
+        <article class="washi-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:shadow-lg hover:border-gold/60 transition duration-300">
+          <div>
+            <div onclick="openProductModal('${product.id}')" class="cursor-pointer relative bg-washiDark/40 py-8 px-6 border-b border-gold/15 overflow-hidden">
+              <span class="absolute top-3.5 left-3.5 text-[11px] px-2.5 py-0.5 rounded-full bg-white/90 text-ink border border-gold/30 font-serif">
+                ${product.tag}
+              </span>
+              <span class="seal-badge absolute top-3.5 right-3.5 text-[10px] bg-seal text-washi px-1 py-1.5 rounded-xs font-serif">
+                蓬萊精選
+              </span>
+              <div class="transform group-hover:scale-105 transition duration-300">
+                ${getProductArtwork(product)}
+              </div>
+            </div>
+
+            <div class="p-5 space-y-2">
+              <p class="text-[11px] text-gold tracking-wider">${product.origin}</p>
+              <h2 onclick="openProductModal('${product.id}')" class="cursor-pointer font-serif text-lg font-semibold text-ink group-hover:text-gold transition">
+                ${product.name}
+              </h2>
+              <p class="text-xs text-stone line-clamp-2 leading-relaxed">${product.desc}</p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-gold/10 mt-2">
+            <div>
+              <span class="text-xs text-stone">NT$</span>
+              <span class="font-serif text-lg font-bold text-ink">${product.price.toLocaleString()}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openProductModal('${product.id}')" class="text-xs text-stone hover:text-ink px-2.5 py-1.5 rounded-full border border-gold/30 transition">
+                詳情
+              </button>
+              <button onclick="addToCart('${product.id}')" class="bg-ink hover:bg-gold text-washi text-xs px-4 py-2 rounded-full tracking-wider transition shadow-xs">
+                + 加入購物袋
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 商品詳情彈窗
+    function openProductModal(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      const modal = document.getElementById('productModal');
+      const content = document.getElementById('modalContent');
+
+      content.innerHTML = `
+        <div class="bg-washiDark/50 p-8 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-gold/20">
+          ${getProductArtwork(p)}
+          <span class="mt-4 text-xs text-gold font-display tracking-widest uppercase">${p.enName}</span>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="bg-seal text-washi text-[10px] px-2 py-0.5 rounded-xs font-serif">${p.tag}</span>
+              <span class="text-xs text-stone">${p.origin}</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ink">${p.name}</h3>
+            <p class="font-serif text-xl font-semibold text-seal">NT$ ${p.price.toLocaleString()}</p>
+            <p class="text-sm text-stone leading-relaxed">${p.desc}</p>
+            <div class="bg-white/80 border border-gold/20 rounded-lg p-3 text-xs text-ink">
+              <span class="text-stone block mb-0.5">商品規格與包裝：</span>
+              ${p.spec}
+            </div>
+          </div>
+          <button onclick="addToCart('${p.id}'); closeProductModal();" class="w-full bg-ink hover:bg-gold text-washi py-3 rounded-full text-sm tracking-widest transition">
+            加入購物袋
+          </button>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 購物車邏輯
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, qty: 1 });
+      }
+      saveAndRenderCart();
+      showToast('已將選物加入您的購物袋');
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      saveAndRenderCart();
+    }
+
+    function saveAndRenderCart() {
+      localStorage.setItem('horai_cart', JSON.stringify(cart));
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartBadge').textContent = totalQty;
+      document.getElementById('drawerCount').textContent = `(${totalQty} 件商品)`;
+
+      const container = document.getElementById('cartItemsContainer');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <p class="font-serif text-base text-ink">購物袋目前是空的</p>
+            <p class="text-xs text-stone">挑選喜愛的台灣百年工藝選物吧</p>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+      } else {
+        checkoutBtn.disabled = false;
+        container.innerHTML = cart.map(item => {
+          const p = PRODUCTS.find(prod => prod.id === item.id);
+          if (!p) return '';
+          return `
+            <div class="flex items-center justify-between gap-3 bg-white/85 border border-gold/20 rounded-xl p-3.5">
+              <div class="flex-1 min-w-0">
+                <h4 class="font-serif text-sm font-semibold text-ink truncate">${p.name}</h4>
+                <p class="text-xs text-gold mt-0.5">NT$ ${p.price.toLocaleString()}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="updateQty('${p.id}', -1)" class="w-7 h-7 rounded-full border border-gold/30 text-ink hover:bg-washiDark flex items-center justify-center text-sm">-</button>
+                <span class="text-sm font-medium w-5 text-center">${item.qty}</span>
+                <button onclick="updateQty('${p.id}', 1)" class="w-7 h-7 rounded-full border border-gold/30 text-ink hover:bg-washiDark flex items-center justify-center text-sm">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const subtotal = cart.reduce((sum, item) => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+
+      const freeThreshold = 1200;
+      const shipping = subtotal === 0 ? 0 : (subtotal >= freeThreshold ? 0 : 80);
+      const total = subtotal + shipping;
+
+      document.getElementById('cartSubtotal').textContent = `NT$ ${subtotal.toLocaleString()}`;
+      document.getElementById('cartShipping').textContent = shipping === 0 ? '免運費' : `NT$ ${shipping}`;
+      document.getElementById('cartTotal').textContent = `NT$ ${total.toLocaleString()}`;
+      document.getElementById('checkoutTotalDisplay').textContent = `NT$ ${total.toLocaleString()}`;
+
+      const progress = Math.min(100, (subtotal / freeThreshold) * 100);
+      document.getElementById('freeShipBar').style.width = `${progress}%`;
+      if (subtotal >= freeThreshold) {
+        document.getElementById('freeShipText').innerHTML = '🎉 已達 <strong class="text-seal">NT$ 1,200</strong> 免運門檻！';
+      } else {
+        const diff = freeThreshold - subtotal;
+        document.getElementById('freeShipText').textContent = `再消費 NT$ ${diff.toLocaleString()} 即可享台灣本島免運優惠`;
+      }
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('cartOverlay');
+      if (open) {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    // 結帳與訂單成立
+    function openCheckoutModal() {
+      toggleCart(false);
+      document.getElementById('checkoutFormStep').classList.remove('hidden');
+      document.getElementById('checkoutSuccessStep').classList.add('hidden');
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const payment = document.getElementById('payMethod').value;
+      const totalText = document.getElementById('checkoutTotalDisplay').textContent;
+
+      const orderId = 'HR' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.floor(1000 + Math.random() * 9000);
+
+      const orders = JSON.parse(localStorage.getItem('horai_orders') || '[]');
+      orders.unshift({
+        orderId,
+        date: new Date().toLocaleString('zh-TW'),
+        name,
+        phone,
+        address,
+        payment,
+        total: totalText,
+        items: cart.map(i => {
+          const p = PRODUCTS.find(prod => prod.id === i.id);
+          return `${p ? p.name : ''} ×${i.qty}`;
+        })
+      });
+      localStorage.setItem('horai_orders', JSON.stringify(orders));
+
+      document.getElementById('generatedOrderId').textContent = orderId;
+      document.getElementById('summaryCustomer').textContent = `${name}（${phone}）`;
+      document.getElementById('summaryPayment').textContent = payment;
+      document.getElementById('summaryAmount').textContent = totalText;
+
+      cart = [];
+      saveAndRenderCart();
+
+      document.getElementById('checkoutFormStep').classList.add('hidden');
+      document.getElementById('checkoutSuccessStep').classList.remove('hidden');
+    }
+
+    // 歷史訂單查詢
+    function openOrderLookup() {
+      const orders = JSON.parse(localStorage.getItem('horai_orders') || '[]');
+      const list = document.getElementById('orderHistoryList');
+      if (orders.length === 0) {
+        list.innerHTML = '<p class="text-center text-stone py-8">尚無訂單紀錄，完成結帳後即可在此查詢。</p>';
+      } else {
+        list.innerHTML = orders.map(o => `
+          <div class="bg-white border border-gold/25 rounded-xl p-3.5 space-y-1">
+            <div class="flex justify-between items-center">
+              <span class="font-mono font-semibold text-ink">${o.orderId}</span>
+              <span class="text-seal font-semibold">${o.total}</span>
+            </div>
+            <p class="text-[11px] text-stone">${o.date} ｜ ${o.payment}</p>
+            <p class="text-ink pt-1">${o.items.join('、')}</p>
+          </div>
+        `).join('');
+      }
+      const modal = document.getElementById('orderLookupModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderLookup() {
+      const modal = document.getElementById('orderLookupModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 自訂替換 Logo（自動壓縮防止 localStorage 爆滿）
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 800;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/png');
+          try {
+            localStorage.setItem('horai_custom_logo', dataUrl);
+          } catch (err) {
+            console.warn('Logo 檔案較大，僅於本次瀏覽套用');
+          }
+          applyLogoSrc(dataUrl, true);
+          showToast('已套用新的商店 Logo');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyLogoSrc(src, isCustom) {
+      document.getElementById('navLogoImg').src = src;
+      document.getElementById('heroLogoImg').src = src;
+      const resetBtn = document.getElementById('resetLogoBtn');
+      if (isCustom) resetBtn.classList.remove('hidden');
+      else resetBtn.classList.add('hidden');
+    }
+
+    function resetLogo() {
+      localStorage.removeItem('horai_custom_logo');
+      applyLogoSrc('./assets/logo.png', false);
+      showToast('已還原為 HORAI 1858 原始 Logo');
+    }
+
+    // 篩選與搜尋事件
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.classList.remove('bg-ink', 'text-washi');
+          b.classList.add('bg-white/80', 'text-ink');
+        });
+        btn.classList.add('bg-ink', 'text-washi');
+        btn.classList.remove('bg-white/80', 'text-ink');
+        currentCategory = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      currentSearch = e.target.value;
+      document.getElementById('mobileSearchInput').value = currentSearch;
+      renderProducts();
+    });
+
+    document.getElementById('mobileSearchInput').addEventListener('input', e => {
+      currentSearch = e.target.value;
+      document.getElementById('searchInput').value = currentSearch;
+      renderProducts();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', e => {
+      currentSort = e.target.value;
+      renderProducts();
+    });
+
+    function resetFilters() {
+      currentCategory = 'all';
+      currentSearch = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      document.querySelectorAll('.cat-btn').forEach((b, idx) => {
+        if (idx === 0) {
+          b.classList.add('bg-ink', 'text-washi');
+          b.classList.remove('bg-white/80', 'text-ink');
+        } else {
+          b.classList.remove('bg-ink', 'text-washi');
+          b.classList.add('bg-white/80', 'text-ink');
+        }
+      });
+      renderProducts();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2200);
+    }
+
+    // 初始化
+    const savedLogo = localStorage.getItem('horai_custom_logo');
+    if (savedLogo) {
+      applyLogoSrc(savedLogo, true);
+    }
+    renderProducts();
+    saveAndRenderCart();
+  </script>
+</body>
+</html>
