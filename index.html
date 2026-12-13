@@ -1205,7 +1205,7 @@
 <body>
 
   <div class="top-banner">
-    全館單筆滿 <span>NT$ 1,000</span> 享台灣本島免運 ｜ 支援 <span>LINE Pay</span> 與 <span>信用卡</span> 線上結帳
+    全館單筆滿 <span>NT$ 1,000</span> 享台灣本島免運 ｜ 全館採用 <span>宅配貨到付款</span>（收貨時現金付款・免預先轉帳）
   </div>
 
   <header>
@@ -1239,7 +1239,7 @@
       <div class="hero-eyebrow">台灣經典居家旅行必備良藥</div>
       <h1 class="hero-heading">承襲一八五八風華<br />嚴選台灣經典草本良藥專區</h1>
       <p class="hero-desc">
-        精選台灣在地百年品牌「萬應白花油（人魚漢頓限定版）」與「新萬仁綠油精經典原味」，完整揭露衛福部核准藥品許可證、仿單與藥商資訊，支援 LINE Pay 與信用卡線上結帳。
+        精選台灣在地百年品牌「萬應白花油（人魚漢頓限定版）」與「新萬仁綠油精經典原味」，完整揭露衛福部核准藥品許可證、仿單與藥商資訊，全館採用安全便利的「宅配貨到付款」，收到包裹確認無誤後再以現金付款。
       </p>
       <div class="hero-quick-nav">
         <a href="#product-baihuayou" class="quick-pill">↓ 萬應白花油 15ml（人魚漢頓限定）</a>
@@ -1549,7 +1549,7 @@
       <div class="footer-col">
         <h4>線上結帳與配送說明</h4>
         <ul>
-          <li>付款方式：LINE Pay 行動支付、信用卡（VISA / MasterCard / JCB）</li>
+          <li>付款方式：宅配貨到付款（包裹送達時以現金支付）</li>
           <li>運費優惠：單筆滿 NT$ 1,000 免運費（未滿運費 NT$ 80）</li>
           <li>用藥安全：消費者使用前應詳閱藥品仿單（說明書）</li>
         </ul>
@@ -1577,14 +1577,14 @@
       <div class="summary-row"><span>商品小計</span><span id="subtotalText">NT$ 0</span></div>
       <div class="summary-row"><span>宅配運費</span><span id="shippingFeeText">NT$ 80</span></div>
       <div class="summary-row total"><span>應付總金額</span><span id="totalText">NT$ 0</span></div>
-      <button class="checkout-btn" id="openCheckoutBtn" onclick="openCheckoutModal()" disabled>前往線上結帳</button>
+      <button class="checkout-btn" id="openCheckoutBtn" onclick="openCheckoutModal()" disabled>前往填寫收件資料</button>
     </div>
   </aside>
 
   <!-- Checkout Modal -->
   <div class="modal" id="checkoutModal">
     <div class="modal-header">
-      <h3>HORAI 1858 安全線上結帳</h3>
+      <h3>HORAI 1858 訂單資料填寫（貨到付款）</h3>
       <button class="close-btn" onclick="closeAllModals()">&times;</button>
     </div>
     <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)">
@@ -1607,66 +1607,22 @@
         <input type="text" id="custAddress" class="form-input" required placeholder="縣市、區鄉鎮、路街巷弄號樓" />
       </div>
 
-      <label class="form-label">選擇線上付款方式 *</label>
-      <div class="payment-methods">
-        <div class="pay-option active linepay" id="optLinePay" onclick="selectPayment('linepay')">
-          <span class="linepay-badge">LINE Pay</span>
+      <label class="form-label">付款方式</label>
+      <div class="payment-panel" style="background:rgba(36, 52, 66, 0.04);border-color:var(--navy);">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="card-badge" style="background:var(--gold);padding:6px 10px;font-size:0.82rem;">貨到付款</span>
           <div>
-            <div style="font-weight:600;font-size:0.9rem;">LINE Pay 行動支付</div>
-            <div style="font-size:0.75rem;color:var(--text-muted);">支援點數折抵與一鍵付款</div>
+            <div style="font-weight:700;font-size:0.96rem;color:var(--navy);">宅配貨到付款（Cash on Delivery）</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">無需預先線上刷卡或匯款，包裹送達時直接以現金交予宅配人員即可。</div>
           </div>
         </div>
-        <div class="pay-option card" id="optCard" onclick="selectPayment('card')">
-          <span class="card-badge">CARD</span>
-          <div>
-            <div style="font-weight:600;font-size:0.9rem;">信用卡一次付清</div>
-            <div style="font-size:0.75rem;color:var(--text-muted);">VISA / MasterCard / JCB</div>
-          </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;font-size:0.9rem;">
+          <span style="color:var(--text-muted);">貨到應付總金額：</span>
+          <strong id="codAmount" style="color:var(--seal-red);font-size:1.15rem;">NT$ 0</strong>
         </div>
       </div>
 
-      <!-- LINE Pay Panel -->
-      <div class="payment-panel" id="panelLinePay">
-        <div class="linepay-qr-box">
-          <div class="qr-placeholder">
-            <svg viewBox="0 0 100 100" width="120" height="120">
-              <rect width="100" height="100" fill="#fff"/>
-              <path d="M10,10 h25 v25 h-25 z M15,15 v15 h15 v-15 z M20,20 h5 v5 h-5 z" fill="#192530"/>
-              <path d="M65,10 h25 v25 h-25 z M70,15 v15 h15 v-15 z M75,20 h5 v5 h-5 z" fill="#192530"/>
-              <path d="M10,65 h25 v25 h-25 z M15,70 v15 h15 v-15 z M20,75 h5 v5 h-5 z" fill="#192530"/>
-              <path d="M42,12 h6 v12 h-6 z M52,18 h8 v8 h-8 z M42,32 h18 v6 h-18 z M12,44 h16 v6 h-16 z M36,44 h10 v14 h-10 z M54,44 h14 v6 h-14 z M74,44 h16 v12 h-16 z M44,64 h12 v8 h-12 z M64,64 h24 v6 h-24 z M44,78 h18 v12 h-18 z M70,76 h20 v14 h-20 z" fill="#192530"/>
-              <rect x="38" y="38" width="24" height="24" rx="4" fill="#06C755"/>
-              <text x="50" y="53" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold" font-family="sans-serif">LINE</text>
-            </svg>
-          </div>
-          <div style="font-size:0.86rem;color:var(--navy);font-weight:600;">
-            結帳總額：<span id="lpAmount" style="color:var(--linepay);font-size:1.05rem;">NT$ 0</span>
-          </div>
-          <p style="font-size:0.78rem;color:var(--text-muted);">
-            點擊下方按鈕完成 LINE Pay 授權付款。
-          </p>
-        </div>
-      </div>
-
-      <!-- Credit Card Panel -->
-      <div class="payment-panel" id="panelCard" style="display:none;">
-        <div class="form-group">
-          <label class="form-label">信用卡卡號 *</label>
-          <input type="text" id="cardNumber" class="form-input" maxlength="19" placeholder="4111 2222 3333 4444" oninput="formatCardNumber(this)" />
-        </div>
-        <div class="form-row">
-          <div class="form-group" style="margin-bottom:0;">
-            <label class="form-label">有效期限 (MM/YY) *</label>
-            <input type="text" id="cardExpiry" class="form-input" maxlength="5" placeholder="08/29" oninput="formatExpiry(this)" />
-          </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label class="form-label">安全碼 (CVC) *</label>
-            <input type="password" id="cardCvc" class="form-input" maxlength="4" placeholder="123" />
-          </div>
-        </div>
-      </div>
-
-      <button type="submit" id="submitPayBtn" class="btn-linepay">確認使用 LINE Pay 付款</button>
+      <button type="submit" id="submitPayBtn" class="checkout-btn">確認送出訂單（貨到付款）</button>
     </form>
   </div>
 
@@ -1731,7 +1687,7 @@
 
     let cart = JSON.parse(localStorage.getItem("horai_store_cart_v2") || "[]");
     let orders = JSON.parse(localStorage.getItem("horai_store_orders_v2") || "[]");
-    let selectedPayment = "linepay";
+
 
     function switchGallery(prodKey, btn, src, caption) {
       const block = document.getElementById(`product-${prodKey === 'bfy' ? 'baihuayou' : 'greenoil'}`);
@@ -1860,7 +1816,7 @@
       document.getElementById("subtotalText").textContent = `NT$ ${subtotal.toLocaleString()}`;
       document.getElementById("shippingFeeText").textContent = shipping === 0 && subtotal > 0 ? "免運費" : `NT$ ${shipping}`;
       document.getElementById("totalText").textContent = `NT$ ${total.toLocaleString()}`;
-      document.getElementById("lpAmount").textContent = `NT$ ${total.toLocaleString()}`;
+      const codEl = document.getElementById("codAmount"); if (codEl) codEl.textContent = `NT$ ${total.toLocaleString()}`;
       document.getElementById("openCheckoutBtn").disabled = cart.length === 0;
     }
 
@@ -1890,48 +1846,16 @@
       document.getElementById("checkoutModal").classList.add("open");
       document.getElementById("overlay").classList.add("open");
       const { total } = getCartTotals();
-      document.getElementById("lpAmount").textContent = `NT$ ${total.toLocaleString()}`;
-      updatePayButtonLabel();
-    }
-
-    function selectPayment(method) {
-      selectedPayment = method;
-      document.getElementById("optLinePay").classList.toggle("active", method === "linepay");
-      document.getElementById("optCard").classList.toggle("active", method === "card");
-      document.getElementById("panelLinePay").style.display = method === "linepay" ? "block" : "none";
-      document.getElementById("panelCard").style.display = method === "card" ? "block" : "none";
+      const codEl = document.getElementById("codAmount"); if (codEl) codEl.textContent = `NT$ ${total.toLocaleString()}`;
       updatePayButtonLabel();
     }
 
     function updatePayButtonLabel() {
       const btn = document.getElementById("submitPayBtn");
       const { total } = getCartTotals();
-      if (selectedPayment === "linepay") {
-        btn.className = "btn-linepay";
-        btn.textContent = `確認使用 LINE Pay 付款 (NT$ ${total.toLocaleString()})`;
-      } else {
-        btn.className = "checkout-btn";
-        btn.textContent = `確認刷卡並進行 3D 驗證 (NT$ ${total.toLocaleString()})`;
+      if (btn) {
+        btn.textContent = `確認送出訂單・貨到付款 (NT$ ${total.toLocaleString()})`;
       }
-    }
-
-    function formatCardNumber(input) {
-      let v = input.value.replace(/\D/g, "").substring(0, 16);
-      input.value = v.replace(/(\d{4})(?=\d)/g, "$1 ");
-    }
-
-    function formatExpiry(input) {
-      let v = input.value.replace(/\D/g, "").substring(0, 4);
-      if (v.length >= 3) v = v.substring(0, 2) + "/" + v.substring(2);
-      input.value = v;
-    }
-
-    function luhnCheck(num) {
-      let arr = (num + "").split("").reverse().map(x => parseInt(x, 10));
-      let lastDigit = arr.shift();
-      let sum = arr.reduce((acc, val, i) => (i % 2 !== 0 ? acc + val : acc + ((val * 2) % 9) || 9), 0);
-      sum += lastDigit;
-      return sum % 10 === 0;
     }
 
     async function handleCheckoutSubmit(e) {
@@ -1940,20 +1864,6 @@
       const phone = document.getElementById("custPhone").value.trim();
       const email = document.getElementById("custEmail").value.trim();
       const address = document.getElementById("custAddress").value.trim();
-
-      if (selectedPayment === "card") {
-        const rawCard = document.getElementById("cardNumber").value.replace(/\s+/g, "");
-        const expiry = document.getElementById("cardExpiry").value.trim();
-        const cvc = document.getElementById("cardCvc").value.trim();
-        if (rawCard.length < 15 || !luhnCheck(rawCard)) {
-          alert("請輸入有效的信用卡卡號（測試可用 4111 1111 1111 1111）");
-          return;
-        }
-        if (!/^\d{2}\/\d{2}$/.test(expiry) || cvc.length < 3) {
-          alert("請完整填寫信用卡有效期限與安全碼");
-          return;
-        }
-      }
 
       const { subtotal, shipping, total } = getCartTotals();
       const orderId = "HR" + Date.now().toString().slice(-8);
@@ -1966,12 +1876,12 @@
         orderId,
         date: new Date().toLocaleString("zh-TW"),
         customer: { name, phone, email, address },
-        paymentMethod: selectedPayment === "linepay" ? "LINE Pay 行動支付" : "信用卡線上刷卡 (已通過 3D 驗證)",
+        paymentMethod: "宅配貨到付款",
         items: orderItems,
         subtotal,
         shipping,
         total,
-        status: "已付款・備貨中"
+        status: "訂單成立・貨到付款（備貨中）"
       };
 
       if (ORDER_WEBHOOK_URL) {
@@ -1993,7 +1903,7 @@
       cart = [];
       saveCart();
       closeAllModals();
-      showToast(`付款成功！訂單編號：${orderId}`);
+      showToast(`訂單已送出！貨到付款編號：${orderId}`);
       setTimeout(() => openOrdersModal(), 400);
     }
 
