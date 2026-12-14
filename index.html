@@ -2417,36 +2417,90 @@ ${itemsSummary}
       setTimeout(() => openOrdersModal(), 400);
     }
 
-    function openOrdersModal() {
+    const SHIPPED_JSON_URL = "./shipped.json";
+
+    function getCarrierTrackUrl(carrier = "", trackingNo = "") {
+      const c = String(carrier);
+      if (c.includes("黑貓") || c.toLowerCase().includes("t-cat")) {
+        return "https://www.t-cat.com.tw/inquire/trace.aspx";
+      }
+      if (c.includes("新竹") || c.toLowerCase().includes("hct")) {
+        return "https://www.hct.com.tw/Search/SearchGoods_n.aspx";
+      }
+      if (c.includes("郵政") || c.includes("郵局") || c.toLowerCase().includes("post")) {
+        return "https://postserv.post.gov.tw/pstmail/main_mail.html";
+      }
+      return "https://www.t-cat.com.tw/inquire/trace.aspx";
+    }
+
+    async function fetchShippedMap() {
+      if (!SHIPPED_JSON_URL) return {};
+      try {
+        const sep = SHIPPED_JSON_URL.includes("?") ? "&" : "?";
+        const res = await fetch(`${SHIPPED_JSON_URL}${sep}t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return {};
+        const data = await res.json();
+        return data && typeof data === "object" ? data : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    async function openOrdersModal() {
       closeAllModals();
       const list = document.getElementById("ordersList");
       if (!orders.length) {
         list.innerHTML = `<div style="text-align:center;padding:36px;color:var(--text-muted);">目前尚無歷史訂單紀錄</div>`;
       } else {
-        list.innerHTML = orders.map(o => `
-          <div style="border:1px solid var(--border);border-radius:10px;padding:16px;background:var(--bg-paper);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <strong style="color:var(--navy);">訂單編號：${o.orderId}</strong>
-              <span style="background:var(--linepay);color:#fff;font-size:0.75rem;padding:2px 8px;border-radius:999px;">${o.status}</span>
+        list.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:0.88rem;">正在同步最新出貨狀態...</div>`;
+        const shippedMap = await fetchShippedMap();
+
+        list.innerHTML = orders.map(o => {
+          const shipInfo = shippedMap[o.orderId];
+          const isShipped = Boolean(shipInfo && (shipInfo.status === "已出貨" || shipInfo.trackingNo || shipInfo.carrier));
+          const displayStatus = isShipped ? (shipInfo.status || "已出貨") : o.status;
+          const badgeBg = isShipped ? "var(--green-oil)" : "var(--linepay)";
+          const carrierName = (shipInfo && shipInfo.carrier) || "宅配配送";
+          const trackingNo = (shipInfo && shipInfo.trackingNo) || "";
+          const shippedAt = (shipInfo && shipInfo.shippedAt) || "";
+          const trackUrl = getCarrierTrackUrl(carrierName, trackingNo);
+
+          const shippingBoxHtml = isShipped ? `
+            <div style="margin:10px 0;padding:10px 12px;border-radius:8px;background:#F4F9F5;border:1px solid rgba(44,122,63,0.28);font-size:0.82rem;color:#1E4D29;">
+              <div><strong>物流狀態：</strong>${displayStatus}${shippedAt ? `（${shippedAt}）` : ""}</div>
+              <div><strong>配送物流：</strong>${carrierName}${trackingNo ? ` ｜ <strong>物流單號：</strong><span style="user-select:all;font-weight:700;">${trackingNo}</span>` : ""}</div>
+              <div style="margin-top:6px;">
+                <a href="${trackUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:4px 10px;border-radius:6px;background:var(--green-oil);color:#fff;text-decoration:none;font-size:0.78rem;font-weight:600;">前往查詢貨態 ↗</a>
+              </div>
             </div>
-            <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;">
-              下單時間：${o.date} ｜ 付款方式：${o.paymentMethod}
+          ` : "";
+
+          return `
+            <div style="border:1px solid var(--border);border-radius:10px;padding:16px;background:var(--bg-paper);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+                <strong style="color:var(--navy);">訂單編號：${o.orderId}</strong>
+                <span style="background:${badgeBg};color:#fff;font-size:0.75rem;padding:2px 8px;border-radius:999px;font-weight:600;">${displayStatus}</span>
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;">
+                下單時間：${o.date} ｜ 付款方式：${o.paymentMethod}
+              </div>
+              ${shippingBoxHtml}
+              <div style="font-size:0.85rem;border-top:1px dashed var(--border);padding-top:8px;margin-bottom:8px;">
+                ${o.items.map(i => `<div>・${i.name} × ${i.qty}（NT$ ${(i.price * i.qty).toLocaleString()}）</div>`).join("")}
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:6px;">
+                客戶信箱：${o.customer.email || "未填寫"}
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.84rem;">
+                <span style="color:var(--text-muted);">收件人：${o.customer.name} (${o.customer.phone})</span>
+                <strong style="color:var(--navy);">實付金額：NT$ ${o.total.toLocaleString()}</strong>
+              </div>
+              <div style="margin-top:8px;text-align:right;">
+                <a href="${o.mailtoUrl || `mailto:fdfa40@gmail.com?subject=${encodeURIComponent(`【HORAI 1858 蓬萊】訂單紀錄 ${o.orderId}`)}`}" style="display:inline-block;font-size:0.78rem;color:var(--navy);text-decoration:underline;">寄出訂單通知至 fdfa40@gmail.com</a>
+              </div>
             </div>
-            <div style="font-size:0.85rem;border-top:1px dashed var(--border);padding-top:8px;margin-bottom:8px;">
-              ${o.items.map(i => `<div>・${i.name} × ${i.qty}（NT$ ${(i.price * i.qty).toLocaleString()}）</div>`).join("")}
-            </div>
-            <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:6px;">
-              客戶信箱：${o.customer.email || "未填寫"}
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.84rem;">
-              <span style="color:var(--text-muted);">收件人：${o.customer.name} (${o.customer.phone})</span>
-              <strong style="color:var(--navy);">實付金額：NT$ ${o.total.toLocaleString()}</strong>
-            </div>
-            <div style="margin-top:8px;text-align:right;">
-              <a href="${o.mailtoUrl || `mailto:fdfa40@gmail.com?subject=${encodeURIComponent(`【HORAI 1858 蓬萊】訂單紀錄 ${o.orderId}`)}`}" style="display:inline-block;font-size:0.78rem;color:var(--navy);text-decoration:underline;">寄出訂單通知至 fdfa40@gmail.com</a>
-            </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
       document.getElementById("ordersModal").classList.add("open");
       document.getElementById("overlay").classList.add("open");
