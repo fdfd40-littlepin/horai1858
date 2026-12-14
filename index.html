@@ -1999,8 +1999,8 @@
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">電子信箱（接收電子發票與訂單通知）*</label>
-        <input type="email" id="custEmail" class="form-input" required placeholder="you@example.com" />
+        <label class="form-label">客戶電子信箱（接收訂單與出貨通知）*</label>
+        <input type="email" id="custEmail" class="form-input" required placeholder="customer@example.com" />
       </div>
       <div class="form-group">
         <label class="form-label">收件地址 *</label>
@@ -2048,6 +2048,7 @@
 
   <script>
     // 若您已部署 Google Apps Script 接收器（串接 LINE Messaging API），請將 /exec 網址貼於下方引號內：
+    // Formspree 端點網址
     const ORDER_WEBHOOK_URL = "https://formspree.io/f/mnpvddyn";
 
     const SKUS = {
@@ -2312,10 +2313,37 @@
         return { name: s.name, price: s.price, qty: c.qty };
       });
 
+      const notifyEmail = "fdfa40@gmail.com";
+      const itemsSummary = orderItems
+        .map(i => `・${i.name} × ${i.qty}（NT$ ${(i.price * i.qty).toLocaleString()}）`)
+        .join("\n");
+      const orderDateStr = new Date().toLocaleString("zh-TW");
+      const mailSubject = encodeURIComponent(`【HORAI 1858 蓬萊】新訂單通知 ${orderId}`);
+      const mailBody = encodeURIComponent(
+`您好，收到一筆新訂單（宅配貨到付款）：
+訂單編號：${orderId}
+下單時間：${orderDateStr}
+付款方式：宅配貨到付款
+收件人：${name}
+聯絡手機：${phone}
+客戶 Email：${email}
+收件地址：${address}
+
+訂購明細：
+${itemsSummary}
+
+商品小計：NT$ ${subtotal.toLocaleString()}
+運費：${shipping === 0 ? "免運費" : "NT$ " + shipping.toLocaleString()}
+貨到應付總金額：NT$ ${total.toLocaleString()}`
+      );
+      const mailtoUrl = `mailto:${notifyEmail}?subject=${mailSubject}&body=${mailBody}`;
+
       const newOrder = {
         orderId,
-        date: new Date().toLocaleString("zh-TW"),
+        date: orderDateStr,
         customer: { name, phone, email, address },
+        notifyEmail,
+        mailtoUrl,
         paymentMethod: "宅配貨到付款",
         items: orderItems,
         subtotal,
@@ -2326,11 +2354,53 @@
 
       if (ORDER_WEBHOOK_URL) {
         try {
+          const isFormspree = ORDER_WEBHOOK_URL.includes("formspree.io");
+          const payload = isFormspree
+            ? {
+                _subject: `【HORAI 1858 蓬萊】新訂單通知 ${orderId}`,
+                _replyto: email,
+                email: email,
+                orderId,
+                orderDate: orderDateStr,
+                paymentMethod: "宅配貨到付款",
+                customerName: name,
+                customerPhone: phone,
+                customerEmail: email,
+                customerAddress: address,
+                merchantNotifyEmail: notifyEmail,
+                itemsSummary,
+                subtotal,
+                shipping,
+                total,
+                summaryText:
+`訂單編號：${orderId}
+下單時間：${orderDateStr}
+付款方式：宅配貨到付款
+收件人：${name}
+聯絡手機：${phone}
+客戶 Email：${email}
+收件地址：${address}
+
+訂購明細：
+${itemsSummary}
+
+商品小計：NT$ ${subtotal.toLocaleString()}
+運費：${shipping === 0 ? "免運費" : "NT$ " + shipping.toLocaleString()}
+貨到應付總金額：NT$ ${total.toLocaleString()}`
+              }
+            : {
+                ...newOrder,
+                customerEmail: email,
+                merchantNotifyEmail: notifyEmail
+              };
+
           await fetch(ORDER_WEBHOOK_URL, {
             method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(newOrder)
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
           });
         } catch (err) {
           console.error("Webhook 傳送失敗:", err);
@@ -2365,9 +2435,15 @@
             <div style="font-size:0.85rem;border-top:1px dashed var(--border);padding-top:8px;margin-bottom:8px;">
               ${o.items.map(i => `<div>・${i.name} × ${i.qty}（NT$ ${(i.price * i.qty).toLocaleString()}）</div>`).join("")}
             </div>
-            <div style="display:flex;justify-content:space-between;font-size:0.84rem;">
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:6px;">
+              客戶信箱：${o.customer.email || "未填寫"}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.84rem;">
               <span style="color:var(--text-muted);">收件人：${o.customer.name} (${o.customer.phone})</span>
               <strong style="color:var(--navy);">實付金額：NT$ ${o.total.toLocaleString()}</strong>
+            </div>
+            <div style="margin-top:8px;text-align:right;">
+              <a href="${o.mailtoUrl || `mailto:fdfa40@gmail.com?subject=${encodeURIComponent(`【HORAI 1858 蓬萊】訂單紀錄 ${o.orderId}`)}`}" style="display:inline-block;font-size:0.78rem;color:var(--navy);text-decoration:underline;">寄出訂單通知至 fdfa40@gmail.com</a>
             </div>
           </div>
         `).join("");
