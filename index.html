@@ -1213,7 +1213,7 @@
 <body>
 
   <div class="top-banner">
-    全館單筆滿 <span>NT$ 1,000</span> 享台灣本島免運 ｜ 全館採用 <span>宅配貨到付款</span>（收貨時現金付款・免預先轉帳）
+    【運費公告】全館單筆滿 <span>NT$ 1,000</span> 免運，未滿運費 <span>NT$ 130</span> ｜ 全館採用 <span>宅配貨到付款</span>（收貨時現金付款・免預先轉帳）
   </div>
 
   <header>
@@ -1266,6 +1266,16 @@
   </section>
 
   <main class="container">
+    <div class="info-card" id="shipping-announcement" style="margin-bottom:36px;padding:18px 24px;border-left:5px solid var(--gold);background:var(--bg-warm);">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <strong style="font-family:'Noto Serif TC',serif;font-size:1.05rem;color:var(--navy);">運費與配送公告：</strong>
+          <span style="font-size:0.94rem;color:var(--text-main);">單筆訂單消費滿 <strong>NT$ 1,000</strong> 享免運費；未滿 NT$ 1,000 酌收運費 <strong>NT$ 130</strong>（全館皆採宅配貨到付款）。</span>
+        </div>
+        <span style="font-size:0.8rem;color:var(--gold);font-weight:700;letter-spacing:0.08em;">滿 $1,000 免運 ・ 未滿運費 $130</span>
+      </div>
+    </div>
+
 
     <!-- ==================== PRODUCT 1: 萬應白花油 15ml ==================== -->
     <section class="product-block" id="product-baihuayou">
@@ -2094,7 +2104,7 @@
         <h4>線上結帳與配送說明</h4>
         <ul>
           <li>付款方式：宅配貨到付款（包裹送達時以現金支付）</li>
-          <li>運費優惠：單筆滿 NT$ 1,000 免運費（未滿運費 NT$ 80）</li>
+          <li>運費公告：單筆滿 NT$ 1,000 免運費，未滿運費 NT$ 130</li>
           <li>用藥安全：消費者使用前應詳閱藥品仿單（說明書）</li>
         </ul>
       </div>
@@ -2119,7 +2129,7 @@
     <div class="cart-items" id="cartItems"></div>
     <div class="drawer-footer">
       <div class="summary-row"><span>商品小計</span><span id="subtotalText">NT$ 0</span></div>
-      <div class="summary-row"><span>宅配運費</span><span id="shippingFeeText">NT$ 80</span></div>
+      <div class="summary-row"><span>宅配運費</span><span id="shippingFeeText">NT$ 130</span></div>
       <div class="summary-row total"><span>應付總金額</span><span id="totalText">NT$ 0</span></div>
       <button class="checkout-btn" id="openCheckoutBtn" onclick="openCheckoutModal()" disabled>前往填寫收件資料</button>
     </div>
@@ -2280,7 +2290,7 @@
     };
 
     const FREE_SHIPPING_THRESHOLD = 1000;
-    const SHIPPING_FEE = 80;
+    const SHIPPING_FEE = 130;
 
     let cart = JSON.parse(localStorage.getItem("horai_store_cart_v2") || "[]");
     let orders = JSON.parse(localStorage.getItem("horai_store_orders_v2") || "[]");
