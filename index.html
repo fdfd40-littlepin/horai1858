@@ -2427,10 +2427,7 @@ ${itemsSummary}
       if (c.includes("新竹") || c.toLowerCase().includes("hct")) {
         return "https://www.hct.com.tw/Search/SearchGoods_n.aspx";
       }
-      if (c.includes("郵政") || c.includes("郵局") || c.toLowerCase().includes("post")) {
-        return "https://postserv.post.gov.tw/pstmail/main_mail.html";
-      }
-      return "https://www.t-cat.com.tw/inquire/trace.aspx";
+      return "https://postserv.post.gov.tw/pstmail/main_mail.html";
     }
 
     async function fetchShippedMap() {
@@ -2460,7 +2457,7 @@ ${itemsSummary}
           const isShipped = Boolean(shipInfo && (shipInfo.status === "已出貨" || shipInfo.trackingNo || shipInfo.carrier));
           const displayStatus = isShipped ? (shipInfo.status || "已出貨") : o.status;
           const badgeBg = isShipped ? "var(--green-oil)" : "var(--linepay)";
-          const carrierName = (shipInfo && shipInfo.carrier) || "宅配配送";
+          const carrierName = (shipInfo && shipInfo.carrier) || "中華郵政";
           const trackingNo = (shipInfo && shipInfo.trackingNo) || "";
           const shippedAt = (shipInfo && shipInfo.shippedAt) || "";
           const trackUrl = getCarrierTrackUrl(carrierName, trackingNo);
